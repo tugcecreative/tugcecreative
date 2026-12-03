@@ -1372,6 +1372,19 @@ html body .before .comparison-card .comparison-earring .after-reveal img{
   grid-template-columns:1fr!important;
  }
 }
+
+/* OVERRIDE: prevent global video-card span-2 rule in the three-card dropdown */
+#videolar details.more-videos > .more-videos-content.furniture-video-pair > article.video-card:not(:has(video.wide-video)){
+  grid-column:1!important;
+  width:100%!important;
+  max-width:none!important;
+  justify-self:stretch!important;
+}
+#videolar details.more-videos > .more-videos-content.furniture-video-pair{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  display:grid!important;
+}
+
 </style>
 
 
