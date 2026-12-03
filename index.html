@@ -1273,6 +1273,25 @@ html body .before .comparison-card .comparison-earring .after-reveal img{
   object-fit:contain!important;
   background:#111!important;
 }
+
+/* FIX: Daha Fazla Video Keşfet içindeki doğrudan video kartı kapsayıcısı */
+#videolar details.more-videos[open] > div.more-videos-content,
+#videolar details.more-videos > div.more-videos-content.furniture-video-pair{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ column-gap:28px!important;row-gap:32px!important;
+ width:100%!important;max-width:100%!important;
+ padding:24px 0!important;box-sizing:border-box!important;
+ align-items:start!important;
+}
+#videolar details.more-videos > div.more-videos-content > article.video-card{
+ display:block!important;width:100%!important;max-width:none!important;
+ min-width:0!important;margin:0!important;grid-column:auto!important;
+}
+#videolar details.more-videos > div.more-videos-content > article.video-card .video-shell,
+#videolar details.more-videos > div.more-videos-content > article.video-card video{
+ display:block!important;width:100%!important;max-width:100%!important;height:auto!important;
+}
 </style>
 
 
