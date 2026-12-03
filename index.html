@@ -1242,7 +1242,11 @@ html body .before .comparison-card .comparison-earring .after-reveal img{
 
 /* Takı kataloğu: siyah kapitone çanta, kehribar bilekliğin hemen altında aynı sütunda yer alsın. */
 
-\n/* Furniture portfolio videos: show both works side by side. */\n#videolar .more-videos-content.furniture-video-pair{display:grid!important;grid-template-columns:repeat(2,minmax(0,360px))!important;gap:28px!important;justify-content:center!important;align-items:start!important}\n#videolar .more-videos-content.furniture-video-pair>.video-card{width:100%!important;max-width:360px!important;min-width:0!important}\n#videolar .more-videos-content.furniture-video-pair video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;background:#111}\n@media(max-width:520px){#videolar .more-videos-content.furniture-video-pair{grid-template-columns:minmax(0,360px)!important}}\n</style>
+\n/* Daha Fazla Video: açılır alandaki videolar masaüstünde yan yana, telefonda alt alta. */
+#videolar details.more-videos .more-videos-content.furniture-video-pair{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px!important;justify-content:center!important;align-items:start!important;width:100%!important}
+#videolar details.more-videos .more-videos-content.furniture-video-pair>.video-card{width:100%!important;max-width:360px!important;min-width:0!important}
+#videolar details.more-videos .more-videos-content.furniture-video-pair video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;background:#111}
+@media(max-width:520px){#videolar details.more-videos .more-videos-content.furniture-video-pair{grid-template-columns:minmax(0,360px)!important}}\n</style>
 
 
 </head>
