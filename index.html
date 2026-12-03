@@ -1242,78 +1242,30 @@ html body .before .comparison-card .comparison-earring .after-reveal img{
 
 /* Takı kataloğu: siyah kapitone çanta, kehribar bilekliğin hemen altında aynı sütunda yer alsın. */
 
-\n/* Daha Fazla Video Keşfet: tüm ekranlarda iki sütun */
-#videolar details.more-videos .more-videos-content.furniture-video-pair{
+\n/* Daha Fazla Video Keşfet — yalnızca bu üç kart için kesin grid düzeni */
+#videolar details.more-videos > .more-videos-content.furniture-video-pair{
   display:grid!important;
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;
   gap:24px!important;
   width:100%!important;
   max-width:none!important;
   margin:0!important;
-  padding:24px 0!important;
-  justify-content:stretch!important;
-  align-items:start!important;
-  box-sizing:border-box!important;
-}
-#videolar details.more-videos .more-videos-content.furniture-video-pair>.video-card{
-  display:block!important;
-  width:100%!important;
-  max-width:none!important;
-  min-width:0!important;
-  margin:0!important;
-  grid-column:auto!important;
-  box-sizing:border-box!important;
-}
-#videolar details.more-videos .more-videos-content.furniture-video-pair>.video-card video{
-  display:block!important;
-  width:100%!important;
-  max-width:100%!important;
-  height:auto!important;
-  aspect-ratio:9/16!important;
-  object-fit:contain!important;
-  background:#111!important;
-}
-
-/* FIX: Daha Fazla Video Keşfet içindeki doğrudan video kartı kapsayıcısı */
-#videolar details.more-videos[open] > div.more-videos-content,
-#videolar details.more-videos > div.more-videos-content.furniture-video-pair{
- display:grid!important;
- grid-template-columns:repeat(2,minmax(0,1fr))!important;
- column-gap:28px!important;row-gap:32px!important;
- width:100%!important;max-width:100%!important;
- padding:24px 0!important;box-sizing:border-box!important;
- align-items:start!important;
-}
-#videolar details.more-videos > div.more-videos-content > article.video-card{
- display:block!important;width:100%!important;max-width:none!important;
- min-width:0!important;margin:0!important;grid-column:auto!important;
-}
-#videolar details.more-videos > div.more-videos-content > article.video-card .video-shell,
-#videolar details.more-videos > div.more-videos-content > article.video-card video{
- display:block!important;width:100%!important;max-width:100%!important;height:auto!important;
-}
-
-/* FINAL: Only the three cards inside “Daha Fazla Video Keşfet” */
-#videolar details.more-videos > .more-videos-content.furniture-video-pair{
-  display:grid!important;
-  grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  gap:22px!important;
-  width:100%!important;
-  max-width:1120px!important;
-  margin:0 auto!important;
   padding:24px 0!important;
   box-sizing:border-box!important;
   align-items:start!important;
 }
 #videolar details.more-videos > .more-videos-content.furniture-video-pair > article.video-card{
   display:block!important;
+  grid-column:auto!important;
   width:100%!important;
-  max-width:360px!important;
+  max-width:none!important;
   min-width:0!important;
   margin:0!important;
+  justify-self:stretch!important;
   box-sizing:border-box!important;
 }
-#videolar details.more-videos > .more-videos-content.furniture-video-pair > article.video-card video{
+#videolar details.more-videos > .more-videos-content.furniture-video-pair > article.video-card > video{
   display:block!important;
   width:100%!important;
   max-width:100%!important;
@@ -1329,62 +1281,9 @@ html body .before .comparison-card .comparison-earring .after-reveal img{
 }
 @media(max-width:520px){
   #videolar details.more-videos > .more-videos-content.furniture-video-pair{
-    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-columns:1fr!important;
   }
 }
-
-/* Correct the actual details content: three equal columns on desktop */
-#videolar details.more-videos > .more-videos-content.furniture-video-pair{
-  display:grid!important;
-  grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  grid-auto-flow:row!important;
-  gap:24px!important;
-  width:100%!important;
-  max-width:100%!important;
-  padding:24px 0!important;
-  margin:0!important;
-  justify-content:stretch!important;
-  align-content:start!important;
-  box-sizing:border-box!important;
-}
-#videolar details.more-videos > .more-videos-content.furniture-video-pair > .video-card{
-  width:100%!important;
-  max-width:none!important;
-  min-width:0!important;
-  margin:0!important;
-  justify-self:stretch!important;
-  grid-column:auto!important;
-}
-#videolar details.more-videos > .more-videos-content.furniture-video-pair > .video-card > video{
-  width:100%!important;
-  height:auto!important;
-  max-height:none!important;
-  aspect-ratio:9 / 16!important;
-  object-fit:contain!important;
-}
-@media(max-width:760px){
- #videolar details.more-videos > .more-videos-content.furniture-video-pair{
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
- }
-}
-@media(max-width:520px){
- #videolar details.more-videos > .more-videos-content.furniture-video-pair{
-  grid-template-columns:1fr!important;
- }
-}
-
-/* OVERRIDE: prevent global video-card span-2 rule in the three-card dropdown */
-#videolar details.more-videos > .more-videos-content.furniture-video-pair > article.video-card:not(:has(video.wide-video)){
-  grid-column:1!important;
-  width:100%!important;
-  max-width:none!important;
-  justify-self:stretch!important;
-}
-#videolar details.more-videos > .more-videos-content.furniture-video-pair{
-  grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  display:grid!important;
-}
-
 </style>
 
 
