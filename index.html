@@ -1332,6 +1332,46 @@ html body .before .comparison-card .comparison-earring .after-reveal img{
     grid-template-columns:minmax(0,1fr)!important;
   }
 }
+
+/* Correct the actual details content: three equal columns on desktop */
+#videolar details.more-videos > .more-videos-content.furniture-video-pair{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;
+  gap:24px!important;
+  width:100%!important;
+  max-width:100%!important;
+  padding:24px 0!important;
+  margin:0!important;
+  justify-content:stretch!important;
+  align-content:start!important;
+  box-sizing:border-box!important;
+}
+#videolar details.more-videos > .more-videos-content.furniture-video-pair > .video-card{
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  justify-self:stretch!important;
+  grid-column:auto!important;
+}
+#videolar details.more-videos > .more-videos-content.furniture-video-pair > .video-card > video{
+  width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  aspect-ratio:9 / 16!important;
+  object-fit:contain!important;
+}
+@media(max-width:760px){
+ #videolar details.more-videos > .more-videos-content.furniture-video-pair{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ }
+}
+@media(max-width:520px){
+ #videolar details.more-videos > .more-videos-content.furniture-video-pair{
+  grid-template-columns:1fr!important;
+ }
+}
 </style>
 
 
