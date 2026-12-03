@@ -1242,37 +1242,36 @@ html body .before .comparison-card .comparison-earring .after-reveal img{
 
 /* Takı kataloğu: siyah kapitone çanta, kehribar bilekliğin hemen altında aynı sütunda yer alsın. */
 
-\n/* Daha Fazla Video Keşfet: iki sütunlu masaüstü düzeni */
+\n/* Daha Fazla Video Keşfet: tüm ekranlarda iki sütun */
 #videolar details.more-videos .more-videos-content.furniture-video-pair{
   display:grid!important;
   grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:28px!important;
+  gap:24px!important;
   width:100%!important;
-  max-width:760px!important;
-  margin:0 auto!important;
-  justify-content:center!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:24px 0!important;
+  justify-content:stretch!important;
   align-items:start!important;
+  box-sizing:border-box!important;
 }
 #videolar details.more-videos .more-videos-content.furniture-video-pair>.video-card{
   display:block!important;
   width:100%!important;
-  max-width:360px!important;
+  max-width:none!important;
   min-width:0!important;
   margin:0!important;
+  grid-column:auto!important;
+  box-sizing:border-box!important;
 }
 #videolar details.more-videos .more-videos-content.furniture-video-pair>.video-card video{
   display:block!important;
   width:100%!important;
+  max-width:100%!important;
   height:auto!important;
   aspect-ratio:9/16!important;
   object-fit:contain!important;
   background:#111!important;
-}
-@media(max-width:520px){
-  #videolar details.more-videos .more-videos-content.furniture-video-pair{
-    grid-template-columns:minmax(0,360px)!important;
-    max-width:360px!important;
-  }
 }
 </style>
 
