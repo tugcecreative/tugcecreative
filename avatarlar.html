@@ -25,6 +25,15 @@
     @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.intro{padding-top:75px}}
     @media(max-width:480px){.wrap{width:calc(100% - 36px)}.grid{gap:12px}.gallery .grid figure img{height:300px}.footer{flex-direction:column}.brand{font-size:15px}}
   </style>
+
+  <style id="tc-media-protection">
+    img, video {
+      -webkit-user-drag: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+  </style>
+
 </head>
 <body>
   <header class="top"><div class="wrap nav"><a class="brand" href="index.html">TUĞÇE CREATIVE</a><a class="back" href="index.html#hakkimda">← Ana sayfaya dön</a></div></header>
@@ -54,5 +63,41 @@
     </div></div></section>
   </main>
   <footer class="wrap footer"><span>© 2026 Tuğçe Creative</span><a href="index.html#iletisim">Avatar projesi için iletişime geçin ↗</a></footer>
+
+<script id="tc-media-protection-script">
+(function () {
+  // Görsel/video üzerinde sağ tık menüsünü ve sürükleyerek kaydetmeyi zorlaştırır.
+  document.addEventListener('contextmenu', function (event) {
+    if (event.target.closest('img, video')) event.preventDefault();
+  }, true);
+  document.addEventListener('dragstart', function (event) {
+    if (event.target.closest('img, video')) event.preventDefault();
+  }, true);
+
+  function protectVideos(root) {
+    (root || document).querySelectorAll('video').forEach(function (video) {
+      video.setAttribute('controlslist', 'nodownload noplaybackrate');
+      video.setAttribute('disablepictureinpicture', '');
+      video.setAttribute('disableremoteplayback', '');
+      video.addEventListener('contextmenu', function (event) {
+        event.preventDefault();
+      });
+    });
+  }
+  protectVideos(document);
+  if ('MutationObserver' in window) {
+    new MutationObserver(function (mutations) {
+      mutations.forEach(function (mutation) {
+        mutation.addedNodes.forEach(function (node) {
+          if (node.nodeType !== 1) return;
+          if (node.matches && node.matches('video')) protectVideos(node.parentNode || document);
+          else if (node.querySelectorAll) protectVideos(node);
+        });
+      });
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+})();
+</script>
+
 </body>
 </html>
