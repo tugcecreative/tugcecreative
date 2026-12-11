@@ -38,7 +38,16 @@ header.top .nav .header-actions .back{
 
 
 
-</style></head><body><header class="top"><div class="wrap nav"><a class="brand" href="index.html">TUĞÇE CREATIVE<small>AI GÖRSEL & VİDEO STÜDYOSU</small></a><div class="header-actions"><a class="back" href="index.html">← Ana sayfaya dön</a></div></div></header>
+</style>
+  <style id="tc-media-protection">
+    img, video {
+      -webkit-user-drag: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+  </style>
+
+</head><body><header class="top"><div class="wrap nav"><a class="brand" href="index.html">TUĞÇE CREATIVE<small>AI GÖRSEL & VİDEO STÜDYOSU</small></a><div class="header-actions"><a class="back" href="index.html">← Ana sayfaya dön</a></div></div></header>
 <main><section class="hero"><div class="wrap"><span class="eyebrow">Hizmetler</span><h1>Fikirden tasarıma,<br><em>ekrandan yayına.</em></h1><p>Moda, giyim, takı, aksesuar, çanta ve mobilya markaları için görsel ve video içerikleri; ayrıca markaya özel web sitesi tasarımı ve kurulumu.</p></div></section><section class="wrap service-grid"><article class="card" id="web-tasarimi"><span class="num">01 / WEB</span><h2>Web sitesi tasarımı</h2><p>Markanın kimliğine uygun sayfa yapısı, tipografi, renkler ve görsel düzen. Masaüstü ve mobil ekranlar için tutarlı bir deneyim.</p></article><article class="card"><span class="num">02 / KURULUM</span><h2>Web sitesi kurulumu</h2><p>Tasarlanan sayfaları çalışır siteye dönüştürme, içerikleri yerleştirme ve yayına hazırlık. Kurulum kapsamını ihtiyaçlarına göre birlikte belirleriz.</p></article><article class="card"><span class="num">03 / GÖRSEL</span><h2>AI destekli görsel üretimi</h2><p>Ürünleri farklı sahne, ışık ve kullanım bağlamlarında gösteren özgün görseller.</p></article><article class="card"><span class="num">04 / VİDEO</span><h2>AI video üretimi</h2><p>Ürün ve marka fikirlerini kısa video anlatımlarına dönüştüren kreatif üretim.</p></article><article class="card"><span class="num">05 / AVATAR</span><h2>Dijital avatarlar</h2><p>Farklı yaş ve karakterlerde dijital portreler ile model görselleri.</p></article><article class="card"><span class="num">06 / SOSYAL</span><h2>Sosyal medya içerikleri</h2><p>Instagram ve dijital kanallar için görsel ve dikey video içerikleri.</p></article></section><section class="featured"><div class="wrap"><span class="eyebrow">Çalışma alanları</span><h2>Moda, giyim, takı,<br>çanta, aksesuar ve mobilya.</h2><p>Her projeye ürünün karakterine ve markanın anlatım ihtiyacına göre yaklaşıyorum. İster tek bir görsel ya da video, ister web sitesi tasarımı ve kurulumu olsun, kapsamı baştan birlikte netleştiriyoruz.</p></div></section><section class="contact"><div class="wrap"><span class="eyebrow">İletişim</span><h2>Projenizi konuşalım.</h2><div class="contact-links"><a href="https://www.instagram.com/tugce.creative/" target="_blank" rel="noreferrer">Instagram · @tugce.creative ↗</a><a href="mailto:tgcgoksu33@gmail.com">tgcgoksu33@gmail.com ↗</a></div></div></section></main><footer class="footer">© 2026 Tuğçe Creative</footer>
 <script>
 (()=>{
@@ -63,4 +72,40 @@ header.top .nav .header-actions .back{
 })();
 </script>
 
-</body></html>
+</bo
+<script id="tc-media-protection-script">
+(function () {
+  // Görsel/video üzerinde sağ tık menüsünü ve sürükleyerek kaydetmeyi zorlaştırır.
+  document.addEventListener('contextmenu', function (event) {
+    if (event.target.closest('img, video')) event.preventDefault();
+  }, true);
+  document.addEventListener('dragstart', function (event) {
+    if (event.target.closest('img, video')) event.preventDefault();
+  }, true);
+
+  function protectVideos(root) {
+    (root || document).querySelectorAll('video').forEach(function (video) {
+      video.setAttribute('controlslist', 'nodownload noplaybackrate');
+      video.setAttribute('disablepictureinpicture', '');
+      video.setAttribute('disableremoteplayback', '');
+      video.addEventListener('contextmenu', function (event) {
+        event.preventDefault();
+      });
+    });
+  }
+  protectVideos(document);
+  if ('MutationObserver' in window) {
+    new MutationObserver(function (mutations) {
+      mutations.forEach(function (mutation) {
+        mutation.addedNodes.forEach(function (node) {
+          if (node.nodeType !== 1) return;
+          if (node.matches && node.matches('video')) protectVideos(node.parentNode || document);
+          else if (node.querySelectorAll) protectVideos(node);
+        });
+      });
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+})();
+</script>
+
+dy></html>
