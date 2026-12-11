@@ -1306,6 +1306,15 @@ html body .before .comparison-card .comparison-earring .after-reveal img{
 </style>
 
 
+
+  <style id="tc-media-protection">
+    img, video {
+      -webkit-user-drag: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+  </style>
+
 </head>
 <body>
   <header class="topbar"><div class="wrap nav"><a class="brand" href="#anasayfa">TUĞÇE <span>CREATIVE</span><small>AI GÖRSEL & VİDEO STÜDYOSU</small></a><button class="menu" aria-label="Menüyü aç" aria-expanded="false">☰</button><nav class="navlinks"><a href="hizmetler.html">Hizmetler</a><a href="#portfoy">Portföy</a><a href="#once-sonra">Önce / Sonra</a><a href="#videolar">Videolar</a><a href="hakkimda.html">Hakkımda</a><a href="#sss">SSS</a><a class="nav-cta" href="#iletisim">Projeni konuşalım ↗</a></nav></div></header>
@@ -1728,3 +1737,39 @@ html body .before .comparison-card .comparison-earring .after-reveal img{
 
 </body>
 </html>
+
+<script id="tc-media-protection-script">
+(function () {
+  // Görsel/video üzerinde sağ tık menüsünü ve sürükleyerek kaydetmeyi zorlaştırır.
+  document.addEventListener('contextmenu', function (event) {
+    if (event.target.closest('img, video')) event.preventDefault();
+  }, true);
+  document.addEventListener('dragstart', function (event) {
+    if (event.target.closest('img, video')) event.preventDefault();
+  }, true);
+
+  function protectVideos(root) {
+    (root || document).querySelectorAll('video').forEach(function (video) {
+      video.setAttribute('controlslist', 'nodownload noplaybackrate');
+      video.setAttribute('disablepictureinpicture', '');
+      video.setAttribute('disableremoteplayback', '');
+      video.addEventListener('contextmenu', function (event) {
+        event.preventDefault();
+      });
+    });
+  }
+  protectVideos(document);
+  if ('MutationObserver' in window) {
+    new MutationObserver(function (mutations) {
+      mutations.forEach(function (mutation) {
+        mutation.addedNodes.forEach(function (node) {
+          if (node.nodeType !== 1) return;
+          if (node.matches && node.matches('video')) protectVideos(node.parentNode || document);
+          else if (node.querySelectorAll) protectVideos(node);
+        });
+      });
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+})();
+</script>
+
