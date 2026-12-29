@@ -1354,10 +1354,7 @@ html body .before .comparison-card .comparison-earring .after-reveal img{
 /* Inline category gallery: insert the opened gallery directly below its selected category card. */
 .portfolio-catalog>.portfolio-results{grid-column:1/-1;width:100%;min-width:0;margin:12px 0 28px}
 
-/* Keep category cards in their original 3-column layout; expand only the selected category gallery across the row beneath its card. */
-.portfolio-catalog.has-open-category{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-.portfolio-catalog.has-open-category>.catalog-card{width:auto;max-width:none}
-.portfolio-catalog.has-open-category>.portfolio-results{grid-column:1/-1!important;grid-row:auto!important;width:100%;min-width:0;margin:12px 0 28px}
+/* Results render below the category grid; keep category cards in their original layout. */
 
 .portfolio-bottom-back{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;width:100%;margin:34px auto 10px;padding:18px 12px;border:0;border-top:1px solid var(--line);background:transparent;color:#6f675f;font:500 12px "DM Sans",sans-serif;letter-spacing:.04em;cursor:pointer;transition:color .2s}
 .portfolio-bottom-back span:first-child{font:400 30px/1 Georgia,serif;color:#8a7d70;transition:transform .2s}
@@ -1542,16 +1539,16 @@ html body .before .comparison-card .comparison-earring .after-reveal img{
       const projects=Array.from(projectGrid.querySelectorAll('.project[data-category]'));
       projects.forEach(card=>{card.hidden=card.dataset.category!==category;});
       moreButton.hidden=true;
-      if(button)button.insertAdjacentElement('afterend',results);
-      const scrollToCategoryImages=()=>{
-        const firstVisible=projectGrid.querySelector('.project[data-category="'+category+'"]');
-        const target=firstVisible ? firstVisible.querySelector('img') : results;
-        if(!target)return;
-        target.scrollIntoView({behavior:'smooth',block:'start'});
+      // Keep the results panel outside the category CSS grid so grid reflow cannot interfere with page scrolling.
+      catalog.insertAdjacentElement('afterend',results);
+      const scrollToFirstProject=()=>{
+        const firstVisible=projectGrid.querySelector('.project[data-category="'+category+'"]:not([hidden])');
+        const target=firstVisible||results;
+        const top=target.getBoundingClientRect().top+window.pageYOffset-24;
+        window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
       };
-      // Wait for the gallery to be laid out before scrolling; repeat once to account for lazy image/layout shifts.
-      window.setTimeout(scrollToCategoryImages,350);
-      window.setTimeout(scrollToCategoryImages,900);
+      requestAnimationFrame(()=>requestAnimationFrame(scrollToFirstProject));
+      window.setTimeout(scrollToFirstProject,500);
     }
     document.querySelectorAll('[data-open-category]').forEach(button=>button.addEventListener('click',()=>showCategory(button.dataset.openCategory,button)));
     document.querySelector('.portfolio-back').addEventListener('click',()=>{
