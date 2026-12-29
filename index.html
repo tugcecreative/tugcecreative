@@ -1363,6 +1363,8 @@ html body .before .comparison-card .comparison-earring .after-reveal img{
 .portfolio-bottom-back span:first-child{font:400 30px/1 Georgia,serif;color:#8a7d70;transition:transform .2s}
 .portfolio-bottom-back:hover{color:#171512}
 .portfolio-bottom-back:hover span:first-child{transform:translateY(-4px)}
+
+.portfolio-results .project img{scroll-margin-top:120px}
 </style>
 
 </head>
@@ -1541,14 +1543,15 @@ html body .before .comparison-card .comparison-earring .after-reveal img{
       projects.forEach(card=>{card.hidden=card.dataset.category!==category;});
       moreButton.hidden=true;
       if(button)button.insertAdjacentElement('afterend',results);
-      requestAnimationFrame(()=>requestAnimationFrame(()=>{
-        window.setTimeout(()=>{
-          const firstVisible=projectGrid.querySelector('.project[data-category="'+category+'"]');
-          const target=firstVisible||results;
-          const top=target.getBoundingClientRect().top+window.pageYOffset-110;
-          window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
-        },120);
-      }));
+      const scrollToCategoryImages=()=>{
+        const firstVisible=projectGrid.querySelector('.project[data-category="'+category+'"]');
+        const target=firstVisible ? firstVisible.querySelector('img') : results;
+        if(!target)return;
+        target.scrollIntoView({behavior:'smooth',block:'start'});
+      };
+      // Wait for the gallery to be laid out before scrolling; repeat once to account for lazy image/layout shifts.
+      window.setTimeout(scrollToCategoryImages,350);
+      window.setTimeout(scrollToCategoryImages,900);
     }
     document.querySelectorAll('[data-open-category]').forEach(button=>button.addEventListener('click',()=>showCategory(button.dataset.openCategory,button)));
     document.querySelector('.portfolio-back').addEventListener('click',()=>{
