@@ -11,14 +11,11 @@
     }
     function resetHomeScroll() {
       if (location.pathname.endsWith('/avatarlar.html')) return;
+      // Reset only on a fresh page restore; do not run delayed scroll-to-top calls
+      // that can override a visitor's category-gallery auto-scroll.
       window.scrollTo(0, 0);
     }
-    window.addEventListener('pageshow', resetHomeScroll);
-    window.addEventListener('load', function () {
-      resetHomeScroll();
-      requestAnimationFrame(resetHomeScroll);
-      setTimeout(resetHomeScroll, 80);
-    });
+    window.addEventListener('pageshow', resetHomeScroll, { once: true });
   })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1543,12 +1540,16 @@ html body .before .comparison-card .comparison-earring .after-reveal img{
       catalog.insertAdjacentElement('afterend',results);
       const scrollToFirstProject=()=>{
         const firstVisible=projectGrid.querySelector('.project[data-category="'+category+'"]:not([hidden])');
-        const target=firstVisible||results;
-        const top=target.getBoundingClientRect().top+window.pageYOffset-24;
-        window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+        const target=firstVisible ? firstVisible.querySelector('img') : results;
+        if(!target)return;
+        const top=target.getBoundingClientRect().top+window.pageYOffset-28;
+        document.documentElement.scrollTop=Math.max(0,top);
+        document.body.scrollTop=Math.max(0,top);
+        window.scrollTo({top:Math.max(0,top),left:0,behavior:'auto'});
       };
       requestAnimationFrame(()=>requestAnimationFrame(scrollToFirstProject));
-      window.setTimeout(scrollToFirstProject,500);
+      window.setTimeout(scrollToFirstProject,250);
+      window.setTimeout(scrollToFirstProject,700);
     }
     document.querySelectorAll('[data-open-category]').forEach(button=>button.addEventListener('click',()=>showCategory(button.dataset.openCategory,button)));
     document.querySelector('.portfolio-back').addEventListener('click',()=>{
