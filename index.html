@@ -1350,6 +1350,9 @@ html body .before .comparison-card .comparison-earring .after-reveal img{
 @media(max-width:600px){
   .portfolio-catalog .catalog-card .catalog-index{margin:7px 0 4px!important}
 }
+
+/* Inline category gallery: insert the opened gallery directly below its selected category card. */
+.portfolio-catalog>.portfolio-results{grid-column:1/-1;width:100%;min-width:0;margin:12px 0 28px}
 </style>
 
 </head>
@@ -1512,19 +1515,28 @@ html body .before .comparison-card .comparison-earring .after-reveal img{
       });
       jewelryFormatsOrganized=true;
     }
-    async function showCategory(category){
-      activeCategory=category;catalog.hidden=false;results.hidden=false;currentLabel.textContent=categoryNames[category]||'';
+    async function showCategory(category,button){
+      if(activeCategory===category&&!results.hidden){
+        results.hidden=true;activeCategory=null;
+        catalog.insertAdjacentElement('afterend',results);
+        return;
+      }
+      activeCategory=category;
+      results.hidden=false;
+      currentLabel.textContent=categoryNames[category]||'';
       if(category==='jewelry')await organizeJewelryFormats();
       projectGrid.querySelectorAll('.project-format-group').forEach(group=>{group.hidden=category!=='jewelry';});
       const projects=Array.from(projectGrid.querySelectorAll('.project[data-category]'));
       projects.forEach(card=>{card.hidden=card.dataset.category!==category;});
-      const visible=projects.filter(card=>!card.hidden);
-      visible.forEach(card=>{card.hidden=false;});
       moreButton.hidden=true;
-      results.scrollIntoView({behavior:'smooth',block:'start'});
+      if(button)button.insertAdjacentElement('afterend',results);
+      requestAnimationFrame(()=>results.scrollIntoView({behavior:'smooth',block:'nearest'}));
     }
-    document.querySelectorAll('[data-open-category]').forEach(button=>button.addEventListener('click',()=>showCategory(button.dataset.openCategory)));
-    document.querySelector('.portfolio-back').addEventListener('click',()=>{results.hidden=true;catalog.hidden=false;activeCategory=null;catalog.scrollIntoView({behavior:'smooth',block:'start'});});
+    document.querySelectorAll('[data-open-category]').forEach(button=>button.addEventListener('click',()=>showCategory(button.dataset.openCategory,button)));
+    document.querySelector('.portfolio-back').addEventListener('click',()=>{
+      results.hidden=true;activeCategory=null;
+      catalog.insertAdjacentElement('afterend',results);
+    });
     moreButton.addEventListener('click',()=>{projectGrid.querySelectorAll('.project[data-category="'+activeCategory+'"]').forEach(card=>card.hidden=false);moreButton.hidden=true;});
     /* Video autoplay is handled by the isolated observer below. */
 
