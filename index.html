@@ -1541,7 +1541,11 @@ html body .before .comparison-card .comparison-earring .after-reveal img{
       projects.forEach(card=>{card.hidden=card.dataset.category!==category;});
       moreButton.hidden=true;
       if(button)button.insertAdjacentElement('afterend',results);
-      requestAnimationFrame(()=>results.scrollIntoView({behavior:'smooth',block:'nearest'}));
+      requestAnimationFrame(()=>{
+        const firstVisible=projectGrid.querySelector('.project[data-category="'+category+'"]');
+        if(firstVisible)firstVisible.scrollIntoView({behavior:'smooth',block:'start'});
+        else results.scrollIntoView({behavior:'smooth',block:'start'});
+      });
     }
     document.querySelectorAll('[data-open-category]').forEach(button=>button.addEventListener('click',()=>showCategory(button.dataset.openCategory,button)));
     document.querySelector('.portfolio-back').addEventListener('click',()=>{
