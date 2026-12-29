@@ -1354,10 +1354,10 @@ html body .before .comparison-card .comparison-earring .after-reveal img{
 /* Inline category gallery: insert the opened gallery directly below its selected category card. */
 .portfolio-catalog>.portfolio-results{grid-column:1/-1;width:100%;min-width:0;margin:12px 0 28px}
 
-/* When a category is open, stack catalog cards so the selected card is immediately followed by its gallery. */
-.portfolio-catalog.has-open-category{grid-template-columns:minmax(0,1fr)!important}
-.portfolio-catalog.has-open-category>.catalog-card{width:100%;max-width:100%}
-.portfolio-catalog.has-open-category>.portfolio-results{grid-column:1!important;grid-row:auto!important;width:100%;margin:12px 0 28px}
+/* Keep category cards in their original 3-column layout; expand only the selected category gallery across the row beneath its card. */
+.portfolio-catalog.has-open-category{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.portfolio-catalog.has-open-category>.catalog-card{width:auto;max-width:none}
+.portfolio-catalog.has-open-category>.portfolio-results{grid-column:1/-1!important;grid-row:auto!important;width:100%;min-width:0;margin:12px 0 28px}
 </style>
 
 </head>
