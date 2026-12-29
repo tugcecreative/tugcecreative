@@ -1325,7 +1325,19 @@ html body .before .comparison-card .comparison-earring .after-reveal img{
       user-select: none;
       -webkit-user-select: none;
     }
-  </style>
+  
+/* Portfolio category cards: keep titles directly beneath the visible cover image. */
+.portfolio-catalog .catalog-card{align-items:stretch!important;justify-content:flex-start!important;gap:0!important}
+.portfolio-catalog .catalog-card>img{display:block!important;width:100%!important;height:clamp(190px,24vw,320px)!important;aspect-ratio:4/3!important;object-fit:cover!important;object-position:center center!important;margin:0!important;flex:none!important}
+.portfolio-catalog .catalog-card .catalog-index{display:block!important;margin:9px 0 4px!important;line-height:1.2!important}
+.portfolio-catalog .catalog-card>strong{display:block!important;margin:0!important;line-height:1.2!important}
+.portfolio-catalog .catalog-card .catalog-discover{margin-top:7px!important}
+@media(max-width:600px){
+ .portfolio-catalog .catalog-card>img{height:clamp(170px,48vw,260px)!important;aspect-ratio:3/4!important}
+ .portfolio-catalog .catalog-card .catalog-index{margin:7px 0 4px!important}
+}
+
+</style>
 
 </head>
 <body>
