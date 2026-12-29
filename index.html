@@ -1513,7 +1513,7 @@ html body .before .comparison-card .comparison-earring .after-reveal img{
       jewelryFormatsOrganized=true;
     }
     async function showCategory(category){
-      activeCategory=category;catalog.hidden=true;results.hidden=false;currentLabel.textContent=categoryNames[category]||'';
+      activeCategory=category;catalog.hidden=false;results.hidden=false;currentLabel.textContent=categoryNames[category]||'';
       if(category==='jewelry')await organizeJewelryFormats();
       projectGrid.querySelectorAll('.project-format-group').forEach(group=>{group.hidden=category!=='jewelry';});
       const projects=Array.from(projectGrid.querySelectorAll('.project[data-category]'));
