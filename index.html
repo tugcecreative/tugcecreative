@@ -1353,6 +1353,11 @@ html body .before .comparison-card .comparison-earring .after-reveal img{
 
 /* Inline category gallery: insert the opened gallery directly below its selected category card. */
 .portfolio-catalog>.portfolio-results{grid-column:1/-1;width:100%;min-width:0;margin:12px 0 28px}
+
+/* When a category is open, stack catalog cards so the selected card is immediately followed by its gallery. */
+.portfolio-catalog.has-open-category{grid-template-columns:minmax(0,1fr)!important}
+.portfolio-catalog.has-open-category>.catalog-card{width:100%;max-width:100%}
+.portfolio-catalog.has-open-category>.portfolio-results{grid-column:1!important;grid-row:auto!important;width:100%;margin:12px 0 28px}
 </style>
 
 </head>
@@ -1517,11 +1522,12 @@ html body .before .comparison-card .comparison-earring .after-reveal img{
     }
     async function showCategory(category,button){
       if(activeCategory===category&&!results.hidden){
-        results.hidden=true;activeCategory=null;
+        results.hidden=true;activeCategory=null;catalog.classList.remove('has-open-category');
         catalog.insertAdjacentElement('afterend',results);
         return;
       }
       activeCategory=category;
+      catalog.classList.add('has-open-category');
       results.hidden=false;
       currentLabel.textContent=categoryNames[category]||'';
       if(category==='jewelry')await organizeJewelryFormats();
@@ -1534,7 +1540,7 @@ html body .before .comparison-card .comparison-earring .after-reveal img{
     }
     document.querySelectorAll('[data-open-category]').forEach(button=>button.addEventListener('click',()=>showCategory(button.dataset.openCategory,button)));
     document.querySelector('.portfolio-back').addEventListener('click',()=>{
-      results.hidden=true;activeCategory=null;
+      results.hidden=true;activeCategory=null;catalog.classList.remove('has-open-category');
       catalog.insertAdjacentElement('afterend',results);
     });
     moreButton.addEventListener('click',()=>{projectGrid.querySelectorAll('.project[data-category="'+activeCategory+'"]').forEach(card=>card.hidden=false);moreButton.hidden=true;});
