@@ -1321,15 +1321,35 @@ html body .before .comparison-card .comparison-earring .after-reveal img{
       -webkit-user-select: none;
     }
   
-/* Portfolio category cards: preserve original cover-image proportions and tighten title spacing. */
-.portfolio-catalog .catalog-card{align-items:stretch!important;justify-content:flex-start!important;gap:0!important}
-.portfolio-catalog .catalog-card .catalog-index{display:block!important;margin:9px 0 4px!important;line-height:1.2!important}
-.portfolio-catalog .catalog-card>strong{display:block!important;margin:0!important;line-height:1.2!important}
-.portfolio-catalog .catalog-card .catalog-discover{margin-top:7px!important}
-@media(max-width:600px){
- .portfolio-catalog .catalog-card .catalog-index{margin:7px 0 4px!important}
+/* Portfolio category cards: center all labels directly below each cover, without changing image sizing. */
+.portfolio-catalog .catalog-card{
+  align-items:center!important;
+  text-align:center!important;
+  justify-content:flex-start!important;
+  gap:0!important;
 }
-
+.portfolio-catalog .catalog-card .catalog-index{
+  display:block!important;
+  width:100%!important;
+  text-align:center!important;
+  margin:9px 0 4px!important;
+  line-height:1.2!important;
+}
+.portfolio-catalog .catalog-card>strong{
+  display:block!important;
+  width:100%!important;
+  margin:0!important;
+  text-align:center!important;
+  line-height:1.2!important;
+}
+.portfolio-catalog .catalog-card .catalog-discover{
+  margin-top:7px!important;
+  text-align:center!important;
+}
+.portfolio-catalog .catalog-card .catalog-arrow{display:none!important}
+@media(max-width:600px){
+  .portfolio-catalog .catalog-card .catalog-index{margin:7px 0 4px!important}
+}
 </style>
 
 </head>
