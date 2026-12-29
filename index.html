@@ -1359,6 +1359,8 @@ html body .before .comparison-card .comparison-earring .after-reveal img{
 .portfolio-bottom-back:hover span:first-child{transform:translateY(-4px)}
 
 .portfolio-results .project img{scroll-margin-top:120px}
+
+#portfolio-first-visible-project{scroll-margin-top:24px}
 </style>
 
 </head>
@@ -1540,16 +1542,19 @@ html body .before .comparison-card .comparison-earring .after-reveal img{
       catalog.insertAdjacentElement('afterend',results);
       const scrollToFirstProject=()=>{
         const firstVisible=projectGrid.querySelector('.project[data-category="'+category+'"]:not([hidden])');
-        const target=firstVisible ? firstVisible.querySelector('img') : results;
+        const target=firstVisible || results;
         if(!target)return;
-        const top=target.getBoundingClientRect().top+window.pageYOffset-28;
-        document.documentElement.scrollTop=Math.max(0,top);
-        document.body.scrollTop=Math.max(0,top);
-        window.scrollTo({top:Math.max(0,top),left:0,behavior:'auto'});
+        // Use the browser's native fragment navigation instead of JS scroll coordinates.
+        target.id='portfolio-first-visible-project';
+        if(location.hash==='#portfolio-first-visible-project'){
+          target.scrollIntoView({behavior:'auto',block:'start'});
+        }else{
+          location.hash='portfolio-first-visible-project';
+        }
       };
       requestAnimationFrame(()=>requestAnimationFrame(scrollToFirstProject));
-      window.setTimeout(scrollToFirstProject,250);
-      window.setTimeout(scrollToFirstProject,700);
+      window.setTimeout(scrollToFirstProject,300);
+      window.setTimeout(scrollToFirstProject,800);
     }
     document.querySelectorAll('[data-open-category]').forEach(button=>button.addEventListener('click',()=>showCategory(button.dataset.openCategory,button)));
     document.querySelector('.portfolio-back').addEventListener('click',()=>{
